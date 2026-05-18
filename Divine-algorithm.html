@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Divine Algorithm — MoyinksWrite</title>
+<meta name="description" content="Why God wasn't a belief — He was an Operating System. How religion built every city you've ever lived in.">
+<meta property="og:title" content="The Divine Algorithm">
+<meta property="og:description" content="Your brain has a hard limit of 150 relationships. You live in a city of millions. Something bridged that gap for 10,000 years.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Cormorant+SC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #E8DFD0;
+    --bg-dark: #D8CCBB;
+    --ink: #0D0A07;
+    --ink-light: #2A1F14;
+    --ink-faint: #5A4A3A;
+    --accent: #6B1508;
+    --accent-light: #B03A0C;
+    --gold: #9A7A1A;
+    --rule: rgba(13,10,7,0.22);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.85;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 1000;
+    transition: width 0.1s linear;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(232,223,208,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-brand {
+    font-family: 'Cormorant SC', serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .read-time {
+    font-family: 'Cormorant SC', serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--ink-faint);
+  }
+
+  .share-btn {
+    font-family: 'Cormorant SC', serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--accent);
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .share-btn:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 60%, rgba(107,21,8,0.09) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(13,10,7,0.06) 39px, rgba(13,10,7,0.06) 40px);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant SC', serif;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 9vw, 110px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 900px;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-light);
+    max-width: 600px;
+    margin-top: 20px;
+    margin-bottom: 60px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-meta span {
+    font-family: 'Cormorant SC', serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+  }
+
+  .hero-meta-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--rule);
+    border-radius: 50%;
+  }
+
+  .hero-scroll {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+    cursor: pointer;
+  }
+
+  .hero-scroll span {
+    font-family: 'Cormorant SC', serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--ink-faint);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--ink-faint), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── RULE ORNAMENT ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 60px auto;
+  }
+
+  .ornament-line {
+    height: 1px;
+    width: 80px;
+    background: var(--rule);
+  }
+
+  .ornament-symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .article-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+  }
+
+  /* ── INTRO SECTION ── */
+  .intro-block {
+    background: var(--bg-dark);
+    border-left: 3px solid var(--accent);
+    padding: 36px 40px;
+    margin: 0 0 60px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    margin: 80px 0 36px;
+    position: relative;
+  }
+
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 100px;
+    font-weight: 300;
+    color: rgba(28,23,18,0.06);
+    line-height: 1;
+    position: absolute;
+    top: -30px;
+    left: -20px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .section-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    color: var(--accent);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+    position: relative;
+  }
+
+  h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+  }
+
+  /* ── BODY TEXT ── */
+  p {
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  .drop-cap::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    float: left;
+    font-size: 88px;
+    font-weight: 300;
+    line-height: 0.72;
+    padding-right: 14px;
+    padding-top: 8px;
+    color: var(--accent);
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    margin: 48px -40px;
+    padding: 32px 48px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .pull-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .pull-quote cite {
+    display: block;
+    margin-top: 14px;
+    font-family: 'Cormorant SC', serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--ink-faint);
+    font-style: normal;
+  }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    background: var(--bg-dark);
+    border: 1px solid var(--rule);
+    padding: 32px 36px;
+    margin: 40px 0;
+  }
+
+  .callout-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .callout p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--ink-light);
+    margin: 0;
+    font-style: italic;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 40px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  thead tr {
+    border-bottom: 2px solid var(--ink);
+  }
+
+  thead th {
+    font-family: 'Cormorant SC', serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+    text-align: left;
+    padding: 10px 16px 10px 0;
+    font-weight: 500;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: var(--bg-dark); }
+
+  tbody td {
+    padding: 12px 16px 12px 0;
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    color: var(--ink-light);
+  }
+
+  tbody td:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ── STORY BLOCK ── */
+  .story-block {
+    border-left: 2px solid var(--gold);
+    padding: 4px 0 4px 28px;
+    margin: 40px 0;
+  }
+
+  .story-block p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: var(--ink-light);
+    margin-bottom: 16px;
+  }
+
+  .story-block p:last-child { margin-bottom: 0; }
+
+  /* ── FINDING ── */
+  .finding {
+    display: grid;
+    grid-template-columns: 4px 1fr;
+    gap: 24px;
+    margin: 40px 0;
+    align-items: start;
+  }
+
+  .finding-bar {
+    background: var(--accent);
+    height: 100%;
+    min-height: 60px;
+  }
+
+  .finding-text strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .finding-text p {
+    font-size: 16px;
+    color: var(--ink-light);
+    margin: 0;
+  }
+
+  /* ── SECTION CONCLUSION ── */
+  .section-end {
+    background: linear-gradient(135deg, var(--bg-dark), var(--bg));
+    border: 1px solid var(--rule);
+    padding: 28px 32px;
+    margin: 48px 0 0;
+    text-align: center;
+  }
+
+  .section-end p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--accent);
+    margin: 0;
+    font-weight: 300;
+  }
+
+  /* ── FINAL ESSAY CLOSE ── */
+  .essay-close {
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 2px solid var(--ink);
+    text-align: center;
+  }
+
+  .essay-close .close-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .essay-close p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-light);
+    max-width: 500px;
+    margin: 0 auto 16px;
+  }
+
+  .essay-close .byline {
+    font-family: 'Cormorant SC', serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--ink-faint);
+    margin-top: 32px;
+  }
+
+  /* ── FOOTNOTE ── */
+  .footnote-section {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .footnote-section h4 {
+    font-family: 'Cormorant SC', serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+  }
+
+  .footnote-section p {
+    font-size: 14px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(1.2); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 680px) {
+    nav { padding: 14px 20px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-meta { flex-wrap: wrap; justify-content: center; }
+    .article-wrap { padding: 0 20px 80px; }
+    .pull-quote { margin: 40px 0; }
+    .section-number { font-size: 70px; left: 0; }
+    .intro-block { padding: 24px; }
+  }
+
+  /* ── COPY TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--bg);
+    font-family: 'Cormorant SC', serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    padding: 10px 20px;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <a class="nav-brand" href="#">Moyinks</a>
+  <div class="nav-right">
+    <span class="read-time">~25 min read</span>
+    <button class="share-btn" onclick="copyLink()">Share</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eyebrow">Religion · Civilization · Science</p>
+  <h1 class="hero-title">The <em>Divine</em> Algorithm</h1>
+  <p class="hero-subtitle">Religion as the Source Code of Civilization</p>
+  <div class="hero-meta">
+    <span>Moyinks</span>
+    <div class="hero-meta-dot"></div>
+    <span>2026</span>
+    <div class="hero-meta-dot"></div>
+    <span>Evolutionary Psychology · Anthropology · History</span>
+  </div>
+  <div class="hero-scroll" onclick="document.querySelector('.article-wrap').scrollIntoView({behavior:'smooth'})">
+    <span>Begin Reading</span>
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<!-- ARTICLE -->
+<main class="article-wrap">
+
+  <div class="intro-block reveal">
+    Something happened to you today that shouldn't be possible.<br><br>
+    You moved through a city of strangers and almost none of them hurt you. You handed real money to people whose names you don't know. You ate food prepared by invisible hands in kitchens you will never see. You got into a metal box operated by someone you had never met and let them drive you at speed through traffic, trusting that strangers on the other side of the road would obey the same painted lines you were obeying. You did all of this before breakfast. Without thinking about it once.<br><br>
+    The miracle is not that civilization exists. The miracle is that you stopped noticing it was one.<br><br>
+    This essay is about what makes it possible — a technology so old we forgot it was a technology. And about what happens to the building when you begin removing walls you never knew were load-bearing.
+  </div>
+
+  <!-- PART ZERO: OPENING QUESTION -->
+  <div class="section-header reveal">
+    <div class="section-number">0</div>
+    <span class="section-label">Before We Begin</span>
+    <h2>A Strange Question</h2>
+  </div>
+
+  <p class="drop-cap reveal">Here is a question that sounds simple but will unravel the more you think about it.</p>
+
+  <p class="reveal">This morning, you probably walked past dozens of strangers. Maybe you took a bus or a danfo. At some point, you handed money — real money — to someone you have never met, in exchange for something you hadn't yet received. Maybe you stopped at a red light at 2am when no one was watching.</p>
+
+  <div class="pull-quote reveal">
+    <p>"Why did you stop at that red light at 2am when the road was empty and no one was forcing you?"</p>
+  </div>
+
+  <p class="reveal">The obvious answers — habit, law, social norm — are not really answers. They just push the question back one step. <em>Why do those things work?</em> Why do millions of strangers, with completely different backgrounds, self-interests, and beliefs, manage to cooperate every single day without killing each other?</p>
+
+  <p class="reveal">This is not a small question. It is arguably the biggest question in human history. And the answer, as it turns out, is hiding in the most unexpected place.</p>
+
+  <div class="ornament reveal"><div class="ornament-line"></div><div class="ornament-symbol">✦</div><div class="ornament-line"></div></div>
+
+  <!-- PART ONE -->
+  <div class="section-header reveal">
+    <div class="section-number">1</div>
+    <span class="section-label">Part One</span>
+    <h2>The Ceiling Nobody Talks About</h2>
+  </div>
+
+  <p class="reveal">Let us start with a fact about your brain that your school probably never told you.</p>
+
+  <p class="reveal">Your brain has a limit on how many genuine relationships it can manage. Not followers. Not contacts. Not people you have met. <em>Genuine</em> relationships — people whose character you know, whose trustworthiness you have assessed, whose situation you actually track.</p>
+
+  <div class="finding reveal">
+    <div class="finding-bar"></div>
+    <div class="finding-text">
+      <strong>Dunbar's Number: ~150</strong>
+      <p>The approximate maximum number of stable social relationships the human brain can maintain, derived from the neocortex ratio of primate species. Identified by anthropologist Robin Dunbar in the 1990s.</p>
+    </div>
+  </div>
+
+  <p class="reveal">Dunbar was not studying humans at first. He was studying monkeys. He noticed something curious: bigger-brained monkeys lived in bigger groups. When he plotted the math, he found a near-perfect linear relationship between brain size and social group size across dozens of primate species. When he extrapolated that line to the human brain, the number it landed on was 150.</p>
+
+  <p class="reveal">Then the eerie thing happened. He started looking at human societies throughout history — ancient villages, Roman military units, Hutterite farming communities, the basic unit of armies across cultures — and the number 150 kept appearing like a signature.</p>
+
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Social Circle</th>
+          <th>Size</th>
+          <th>What It Means</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Intimate Circle</td><td>~5</td><td>Family, closest allies. You would die for them.</td></tr>
+        <tr><td>Sympathy Group</td><td>~15</td><td>Your inner circle. Jesus' disciples. The hunting band.</td></tr>
+        <tr><td>Dunbar's Number</td><td>~150</td><td>The Clan. Everyone knows everyone. Reputation still works.</td></tr>
+        <tr><td>The City</td><td>1,000+</td><td>Impossible without external "social technology."</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="reveal">The city you live in has hundreds of thousands of people. The country you pay taxes to has millions. The global financial system you participate in has billions. Every single day, you are functioning within social networks that are ten thousand times larger than the ones your brain was designed for.</p>
+
+  <div class="section-end reveal">
+    <p>So how, in the name of everything rational, does any of this work?</p>
+  </div>
+
+  <div class="ornament reveal"><div class="ornament-line"></div><div class="ornament-symbol">✦</div><div class="ornament-line"></div></div>
+
+  <!-- PART TWO -->
+  <div class="section-header reveal">
+    <div class="section-number">2</div>
+    <span class="section-label">Part Two</span>
+    <h2>The Tragedy of the Anonymous Thief</h2>
+  </div>
+
+  <p class="reveal">To understand why this is such a crisis, imagine two villages.</p>
+
+  <div class="story-block reveal">
+    <p><strong>Village A</strong> has 80 people. Everyone knows everyone. When Emeka steals a yam from Ngozi's farm, the whole village knows by evening. His reputation is destroyed. He can no longer borrow seed, find a marriage partner, or call on neighbors for help during harvest. The cost of cheating is catastrophic and immediate. So Emeka doesn't steal the yam — not because he is a saint, but because he is calculating.</p>
+    <p><strong>Village B</strong> has 2,000 people. Emeka moves here. He steals a yam from a stranger. No one saw him. He walks away, sells the yam, and never sees the victim again. The feedback loop is broken. His reputation is intact. The crowd swallowed the crime.</p>
+  </div>
+
+  <p class="reveal">This is what social scientists call the <strong>anonymity problem</strong>. And it is lethal to large-scale cooperation. In a small group, cooperation is self-sustaining because defectors get punished. In a large group, defection becomes rational. If you can cheat and get away with it, the cold logic of self-interest says you should. And if everyone follows that logic, cooperation collapses.</p>
+
+  <p class="reveal">For roughly 200,000 years, this ceiling kept Homo sapiens trapped. We were smart enough to imagine empires but unable to stop ourselves from defecting the moment no one was watching. Something had to change. Something did — and it was ancient, strange, and extraordinarily clever.</p>
+
+  <div class="ornament reveal"><div class="ornament-line"></div><div class="ornament-symbol">✦</div><div class="ornament-line"></div></div>
+
+  <!-- PART THREE -->
+  <div class="section-header reveal">
+    <div class="section-number">3</div>
+    <span class="section-label">Part Three · Subroutine One</span>
+    <h2>The Price of Belonging</h2>
+  </div>
+
+  <p class="reveal">Imagine you want to join a group. There are two recruiting.</p>
+
+  <div class="callout reveal">
+    <span class="callout-label">The Question</span>
+    <p>Group X welcomes everyone — sign a form, pay a small fee, you're in. Group Y requires fasting for three days, giving 10% of your income forever, and following strict rules about diet, dress, and marriage. Both groups offer the same benefits. Which group survives longer?</p>
+  </div>
+
+  <p class="reveal">An anthropologist named Richard Sosis actually answered this. He gathered data on 200 utopian communes founded in 19th-century America — religious ones like the Shakers and Hutterites, and secular ones like the socialist Owenites. They all had the same goal: build a community where people pool resources and cooperate fully.</p>
+
+  <div class="finding reveal">
+    <div class="finding-bar"></div>
+    <div class="finding-text">
+      <strong>Religious communes lasted 4× longer</strong>
+      <p>And the stricter the religious requirements, the longer the commune survived. For secular communes, no such relationship existed. The reason is not what you might expect.</p>
+    </div>
+  </div>
+
+  <h3 class="reveal">The Logic of the Expensive Signal</h3>
+
+  <p class="reveal">Think about it from the perspective of a free rider — someone who wants the benefits of the community without contributing. They want the shared food, the protection, the social warmth, but don't want to give anything real in return.</p>
+
+  <p class="reveal">Would a free rider be willing to fast for three days and give away 10% of their income just to infiltrate a community? Almost certainly not. The cost is too high relative to the benefit of cheating. A genuine believer, however — someone truly committed to the community — would pay willingly. The cost is, in fact, proof of their commitment.</p>
+
+  <p class="reveal">Biologists call this <strong>costly signaling</strong>. The peacock's tail is enormous and absurd — it makes the bird slower, more visible to predators, harder to fly with. It is evolutionarily wasteful. But that is precisely the point. Only a genuinely fit peacock can survive while carrying that burden. The tail says: <em>I am so strong I can afford this handicap.</em> The hen believes it because the cost is real. You cannot fake it.</p>
+
+  <p class="reveal">Religion did the same thing for human groups. The pilgrimage walked barefoot. The pork refused when starving. The wealth surrendered at the mosque. These are not irrational behaviors. They are extraordinarily sophisticated authentication protocols — signals that filter genuine members from infiltrators.</p>
+
+  <h3 class="reveal">The Silverware Company: A Cautionary Tale</h3>
+
+  <p class="reveal">In 1848, a man named John Humphrey Noyes founded one of the most radical religious experiments in American history in upstate New York. The Oneida Community practiced "Perfectionism" — the belief that through religious transformation, human beings could achieve near-moral perfection. Members shared everything: property, labor, even decisions about family structure. The costs were extraordinary.</p>
+
+  <p class="reveal">And it worked. For thirty years, Oneida thrived. The costs were held in place by powerful religious conviction that made them meaningful — not oppressive rules, but sacred disciplines.</p>
+
+  <p class="reveal">Then the founders died. The second generation grew up inside the community but not inside the faith. The practices remained, but the sacred justification evaporated. Suddenly the costs weren't meaningful sacrifices. They were just annoying restrictions.</p>
+
+  <div class="pull-quote reveal">
+    <p>"The community collapsed almost immediately. In 1881, they incorporated as a joint-stock company. Today, Oneida Limited is one of the world's largest manufacturers of silverware."</p>
+    <cite>From village of radical human cooperation — to a cutlery brand. In one generation.</cite>
+  </div>
+
+  <p class="reveal">The social technology of religion had enabled something extraordinary. When they turned it off, they got standard capitalism. The machine required the operating system. Without it, it defaulted to the factory setting.</p>
+
+  <div class="ornament reveal"><div class="ornament-line"></div><div class="ornament-symbol">✦</div><div class="ornament-line"></div></div>
+
+  <!-- PART FOUR -->
+  <div class="section-header reveal">
+    <div class="section-number">4</div>
+    <span class="section-label">Part Four · Subroutine Two</span>
+    <h2>God Is Watching You</h2>
+  </div>
+
+  <p class="reveal">Costly signaling solves the entry problem: who gets into the group and whether they are genuine. But it does not solve the monitoring problem: what happens inside a city of millions, on a dark street, with no witnesses?</p>
+
+  <p class="reveal">For this problem, cultural evolution found a solution so elegant it almost looks like cheating. It exploited a glitch in the human brain.</p>
+
+  <h3 class="reveal">The Glitch</h3>
+
+  <p class="reveal">Your ancestors learned the hard way: it is much safer to mistake a bush for a tiger than a tiger for a bush. If you assume the rustling in the grass is dangerous and you run, you waste a little energy. If you assume it's just the wind and it's actually a leopard, you die.</p>
+
+  <p class="reveal">Because of this, the human brain evolved to be <em>extremely</em> sensitive to detecting agents — minds, presences, things that are watching or pursuing you. This sensitivity is so high that we chronically detect agents that aren't there. We hear footsteps in empty houses. We see faces in clouds. We feel watched in dark rooms when we are completely alone.</p>
+
+  <div class="callout reveal">
+    <span class="callout-label">The Hack</span>
+    <p>What if you could convince an entire civilization that an all-seeing, all-knowing, morally concerned mind was <em>always</em> watching — even in the dark, even alone, even in total anonymity? You wouldn't need a policeman on every corner. People would police themselves.</p>
+  </div>
+
+  <h3 class="reveal">The Cheating Experiments</h3>
+
+  <p class="reveal">A psychologist named Ara Norenzayan tested this. Participants were given a math test. They were told the computer had a glitch: the correct answer would flash on screen briefly. They were told <em>not</em> to look — but since they were alone, no one would know if they did.</p>
+
+  <p class="reveal">Before the test, half the participants did a word puzzle containing religious words — <em>divine, spirit, sacred, God</em>. The other half got neutral words. The group primed with religious words cheated significantly less.</p>
+
+  <p class="reveal">But here is the more unsettling detail: <strong>the type of god mattered.</strong></p>
+
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr><th>Belief Type</th><th>Effect on Cheating</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Loving, forgiving God</td><td>Almost no reduction in cheating</td></tr>
+        <tr><td>Punishing, angry God</td><td>Dramatic reduction in cheating</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="reveal">Love, it turns out, is not the primary social regulator. <strong>Fear of consequences is.</strong> The fear of supernatural punishment acts as a negative calculation in the cheater's mind, outweighing the benefit of the theft.</p>
+
+  <h3 class="reveal">Princess Alice Is Watching</h3>
+
+  <p class="reveal">The researchers wanted to know: is this something we learn, or is it baked into the architecture of the human mind from birth?</p>
+
+  <p class="reveal">They ran the experiment on children. They put kids in a room where cheating was easy and rewarding. Some were alone. Some had an adult watching. And some were told that "Princess Alice" — an invisible magical woman — was sitting in a chair in the corner watching them.</p>
+
+  <div class="finding reveal">
+    <div class="finding-bar"></div>
+    <div class="finding-text">
+      <strong>Children supervised by "Princess Alice" cheated almost as little as those with a real adult present.</strong>
+      <p>Then the researchers let some children wave their hands through the chair to verify she wasn't really there. The skeptical children who confirmed the chair was empty immediately returned to cheating.</p>
+    </div>
+  </div>
+
+  <p class="reveal">Read that back slowly.</p>
+
+  <p class="reveal">The children who tested the chair, confirmed it was empty, and then went back to cheating were not being irrational. They were being perfectly rational. The watcher was gone, so the restraint went with it. Which means it was never morality stopping them. It was the <em>perception of being observed</em>. The belief in the watcher — not the watcher itself — was doing all the work.</p>
+
+  <p class="reveal">That is not a comfortable finding. It suggests that a significant portion of what we call moral behavior — across cultures, across history, across the full span of human civilization — is not the product of genuine ethical reasoning. It is the product of feeling watched. Take God out of the room and the behavior shifts. Put Princess Alice in and it shifts back. The content of the belief barely matters. The function of it is everything.</p>
+
+  <p class="reveal">Religion scaled this to the size of a civilization. It populated every dark road, every empty room, every private thought, with a presence that never sleeps and never runs out of memory. The genius of it is not theological. It is architectural. You do not need a policeman on every corner if people carry the policeman inside them.</p>
+
+  <div class="ornament reveal"><div class="ornament-line"></div><div class="ornament-symbol">✦</div><div class="ornament-line"></div></div>
+
+  <!-- PART FIVE -->
+  <div class="section-header reveal">
+    <div class="section-number">5</div>
+    <span class="section-label">Part Five · Subroutine Three</span>
+    <h2>The Chemistry of We</h2>
+  </div>
+
+  <p class="reveal">The first two mechanisms appeal to calculation — they work through the rational mind. But the third mechanism bypasses calculation entirely. It doesn't appeal to your reasoning. It targets something older, deeper, and far more powerful.</p>
+
+  <p class="reveal">It targets your body chemistry.</p>
+
+  <h3 class="reveal">The Feeling in the Room</h3>
+
+  <p class="reveal">You have probably felt it. At a church service when the whole congregation breaks into song. At a football stadium when 60,000 people chant in unison. At a concert when the whole crowd moves to the same beat. There is a dissolving of the boundary between yourself and the people around you. You stop being <em>I</em> and start being <em>we</em>.</p>
+
+  <p class="reveal">The French sociologist Emile Durkheim observed this over a hundred years ago and called it <strong>collective effervescence</strong>. He couldn't explain the chemistry. Modern neuroscience can.</p>
+
+  <h3 class="reveal">The Rower's High</h3>
+
+  <p class="reveal">Researchers at Oxford studied rowing teams. They measured each rower's pain threshold — a reliable proxy for endorphin levels — after two conditions: rowing alone, and rowing in perfect synchrony with teammates. The physical exertion was identical in both cases. Same distance, same intensity, same effort.</p>
+
+  <div class="finding reveal">
+    <div class="finding-bar"></div>
+    <div class="finding-text">
+      <strong>Synchronized rowers had significantly higher endorphin levels — with no extra physical effort.</strong>
+      <p>Simply moving in time with other people produced a biochemical surge that solo exercise did not. Synchrony is a shortcut to the chemical bond that normally requires individual grooming relationships — and it works on hundreds of people simultaneously.</p>
+    </div>
+  </div>
+
+  <p class="reveal">This is why religious practice is almost universally physical and rhythmic. The call to prayer five times daily. Responsive chanting. Coordinated prostrations. The Catholic mass. The gospel choir. The Sufi dervishes spinning. These are not decorations on the faith. They are <strong>bond-generation protocols</strong>, discovered through millennia of trial and error because the groups that used them survived longer than the groups that didn't.</p>
+
+  <p class="reveal">If you have ever been inside a Pentecostal church in Lagos on a Sunday morning — not watching from the doorway, but inside it, surrounded by it — you already know this is not a metaphor. The moment the chorus lifts and a thousand people begin to move in the same direction, something happens that cannot be located in any single body in the room. The boundary between where you end and the next person begins dissolves. You are not performing worship. You are being carried by something that has its own weight and warmth and momentum, something that existed before you walked in and will continue after you leave. Scientists did not discover this. Your grandmother was already engineering it every Sunday. They just finally built instruments sensitive enough to measure what she always knew.</p>
+
+  <p class="reveal">Jonathan Haidt calls this the <strong>Hive Switch</strong>. Humans are, at our core, dual-mode creatures. We spend most of our time in what he calls "chimp mode" — self-interested, calculating, quietly competing with everyone around us. But we carry a latent capacity to flip into something else entirely: "bee mode," where the self steps back, the group becomes primary, and self-sacrifice stops feeling like a cost. It starts to feel like the point. Synchronized ritual is the switch. Religion found it first, developed it most completely, and embedded it into the weekly rhythm of entire civilizations — the Sunday service, the Friday Jumat, the daily Salah — not as religious theatre, but as a maintenance schedule for social bonds that would otherwise slowly decay.</p>
+
+  <div class="ornament reveal"><div class="ornament-line"></div><div class="ornament-symbol">✦</div><div class="ornament-line"></div></div>
+
+  <!-- PART SIX -->
+  <div class="section-header reveal">
+    <div class="section-number">6</div>
+    <span class="section-label">Part Six · The Archaeological Pivot</span>
+    <h2>The Discovery That Broke History</h2>
+  </div>
+
+  <p class="reveal">For most of the 20th century, historians had a tidy story about how civilization began. Farming created surplus food. Surplus food freed people from constant foraging. Free people built temples. Religion was a luxury product of civilization.</p>
+
+  <p class="reveal">In 1994, a shepherd in southeastern Turkey stumbled on something sticking out of a hillside. He almost walked past it.</p>
+
+  <h3 class="reveal">Göbekli Tepe: The Temple That Has No City</h3>
+
+  <p class="reveal">Picture what he found. Not ruins of a house. Not scattered tools or old pottery. Massive T-shaped limestone pillars — some of them four meters tall, some weighing twenty tons — arranged in deliberate circles, carved in confident, fine-grained relief: lions, vultures, scorpions, foxes, cranes. The carving is not crude. Whoever made this knew exactly what they were making and exactly what they wanted it to look like.</p>
+
+  <p class="reveal">The site is called Göbekli Tepe. Potbelly Hill.</p>
+
+  <p class="reveal">It dates to approximately <strong>9,500 BCE</strong>. Seven thousand years before the Pyramids. Six thousand years before Stonehenge. Eleven thousand years before you are reading this sentence. And — this is the detail that breaks the old story of history completely — <strong>before farming. Before pottery. Before permanent settlement of any kind.</strong></p>
+
+  <div class="callout reveal">
+    <span class="callout-label">What makes this impossible to explain away</span>
+    <p>There were no houses at Göbekli Tepe. No water source. No evidence that anyone lived here. The people who built this were nomadic hunter-gatherers. They quarried twenty-ton pillars from several kilometers away, dragged them uphill with rope and human muscle and nothing else, raised them, carved them, arranged them in mathematical circles — and then left. The cathedral had no city. The temple had no congregation that stayed.</p>
+  </div>
+
+  <p class="reveal">The questions this raises are almost vertiginous. How do you organize hundreds of nomadic people — from different bands, speaking different dialects, with no shared authority, no common government — to do something this physically demanding and this coordinated? The answer can only be one thing: they already shared something more powerful than law. They shared a belief. The social technology was already running before the civilization existed to need it.</p>
+
+  <p class="reveal">Then Klaus Schmidt asked the question that inverted everything: <em>how do you feed five hundred people gathered on a hilltop for weeks at a time?</em> You cannot hunt enough game. You cannot forage fast enough across ground that many mouths will strip bare in days. You need stored food. Predictable yield. You need — agriculture. The genetic fingerprint of modern domesticated wheat traces back to the Karacadağ mountains. Less than thirty kilometers from Göbekli Tepe.</p>
+
+  <div class="pull-quote reveal">
+    <p>"The temple didn't emerge from civilization. The temple is what forced civilization into existence. The cathedral came before the city. The ritual came before the harvest. The belief came before everything."</p>
+  </div>
+
+  <p class="reveal">For most of the twentieth century the consensus said: Agriculture → Settlement → Religion. Göbekli Tepe says the opposite. The correct sequence is: <strong>Shared Belief → Ritual Coordination → Agricultural Necessity → Civilization.</strong> We did not build temples because we had cities. We built cities because we could not stop building temples.</p>
+
+  <div class="ornament reveal"><div class="ornament-line"></div><div class="ornament-symbol">✦</div><div class="ornament-line"></div></div>
+
+  <!-- PART SEVEN -->
+  <div class="section-header reveal">
+    <div class="section-number">7</div>
+    <span class="section-label">Part Seven · The Modern Era</span>
+    <h2>God Left the Building — Now What?</h2>
+  </div>
+
+  <p class="reveal">We are now living inside the most audacious experiment in human history. For the first time, massive sections of the human population are attempting to run mega-scale societies without the traditional religious operating system.</p>
+
+  <h3 class="reveal">Same Mechanisms, New Names</h3>
+
+  <p class="reveal">Look carefully at the secular world and the three religious subroutines are still running — just rebranded.</p>
+
+  <div class="story-block reveal">
+    <p><strong>The Supernatural Panopticon</strong> became the surveillance state. CCTV cameras, credit bureau reports, audit trails, the IRS. The mechanism is identical — fear of detection by an all-seeing authority. The difference is that Yahweh never had server downtime.</p>
+    <p><strong>Costly Signaling</strong> became virtue signaling, brand loyalty, and political identity. Publicly condemning the right things, wearing a particular party's colors — these are the secular equivalents of dietary restrictions and dress codes. They separate the genuine believer from the infiltrator.</p>
+    <p><strong>The Hive Switch</strong> became the stadium. The concert. The political rally. Tens of thousands in matching colors, chanting in unison, experiencing collective effervescence — it is Durkheim in a jersey. The endorphins don't care whether the congregation is praying or watching a penalty shootout.</p>
+  </div>
+
+  <h3 class="reveal">Where the Secular Falls Short</h3>
+
+  <p class="reveal">The commune data serves as a stark warning. When your government demands 30% of your income in taxes, most people feel resentment. It feels like extraction. When your faith asks for 10% as tithe, most believers feel something closer to duty — even gratitude. Same mechanism, completely different emotional valence. And that valence is what determines whether people sustain the behavior during hard times.</p>
+
+  <p class="reveal">A contract between humans is renegotiable. When things got hard in a secular commune, members argued to change the rules. A covenant with the divine is not. Members of a religious commune had to find a way to persevere, not exit. That asymmetry is precisely why religious communities outlasted secular ones in Sosis's data.</p>
+
+  <p class="reveal">Perhaps the deepest crisis of the secular age is structural. Traditional religion, whatever its flaws, provided a <strong>shared moral canopy</strong> — a set of beliefs held in common across the entire community that told everyone where they stood relative to each other and relative to the cosmos. When that canopy is removed, people don't become neutral rationalists. They fragment into smaller tribes, each with their own moral matrix, each demanding costly signals to identify in-group members.</p>
+
+  <p class="reveal">Polarization is not what happens when religion fails. Polarization is what happens when you remove one religion and several smaller, angrier, less forgiving ones rush to fill the vacuum. The culture wars, the identity politics, the cancellations, the online mobs with their righteousness and their rituals of public shaming — these are not the absence of religious thinking. They are religious thinking running on secular hardware. The costly signals are still there. The ingroup surveillance is still there. The hive-switch chemistry is still there. What is missing is the part of the old system that made peace across difference — the shared God wide enough to contain everyone, the shared story big enough to give strangers a reason to trust each other before they had earned it.</p>
+
+  <p class="reveal">We are not post-religious. We are between religions. The old structure is coming down and the new one is nowhere near finished. And the transition — if history is any guide — is precisely when things get dangerous.</p>
+
+  <div class="ornament reveal"><div class="ornament-line"></div><div class="ornament-symbol">✦</div><div class="ornament-line"></div></div>
+
+  <!-- PART EIGHT -->
+  <div class="section-header reveal">
+    <div class="section-number">8</div>
+    <span class="section-label">Conclusion</span>
+    <h2>The Uncomfortable Truths</h2>
+  </div>
+
+  <h3 class="reveal">If You Are Secular</h3>
+
+  <p class="reveal">The temptation is to read this as an interesting history of how primitive people managed themselves before we had better tools — implying we don't need religion anymore.</p>
+
+  <p class="reveal">That reading misses the point. The argument here is not that religion is <em>true</em>. It is that religion is <em>functional</em> in ways our secular replacements have not fully matched. The costly signaling, the supernatural monitoring, the synchronized ritual — these are not bugs in human culture that enlightenment corrected. They are <strong>load-bearing walls</strong> in the architecture of civilization.</p>
+
+  <p class="reveal">If you remove a load-bearing wall without replacing its structural function, the ceiling falls. The question the secular world urgently needs to answer is not "Can we debunk religion?" That question has been answered. The question is: <strong>What carries the weight when religion is gone?</strong> And the honest answer, so far, is: we're not entirely sure.</p>
+
+  <h3 class="reveal">If You Are Religious</h3>
+
+  <p class="reveal">The temptation is to read this as vindication — proof that religion is essential and that the skeptics were always wrong. That reading also misses the point.</p>
+
+  <p class="reveal">The mechanisms of religion have been extraordinarily effective at building cooperation. But notice: the effectiveness of these mechanisms does not depend on whether the underlying metaphysical claims are true. The commune data doesn't show that God blessed the religious communes. It shows that <em>belief in God</em> changed how people behaved. The cheating experiment doesn't prove there is a supernatural watcher — it proves that believing there is one makes people more honest.</p>
+
+  <p class="reveal">The social technology works because of what it does to the human mind, not because of what exists in the cosmos. A believer confident in their faith can sit with that observation. If the faith is true, these functional benefits are part of a larger true picture. But the functional benefits alone are not proof of theological truth.</p>
+
+  <div class="pull-quote reveal">
+    <p>"Civilization is an unnatural state for a primate whose brain was designed for a band of 150. It is an elaborate, improbable, ongoing miracle of cooperation maintained by technologies that took millennia to develop."</p>
+  </div>
+
+  <p class="reveal">Religion was the first, most powerful, and most sophisticated of those technologies. It solved the anonymity problem, the trust problem, and the bonding problem simultaneously — in a single package that was self-reinforcing, emotionally compelling, and deeply resistant to defection. It built the commune that outlasted the rational one. It populated the empty room with a watcher who never blinked. It turned strangers into something closer to kin through the chemistry of shared movement and shared cost and shared story. And it did all of this not by forcing people to cooperate, but by making cooperation feel like the most natural thing in the world.</p>
+
+  <p class="reveal">We are now removing it. Deliberately in some places. By gradual erosion in others. And we are doing it, largely, without a clear-eyed account of what it was actually doing — not spiritually, but structurally. What load was it carrying? Because if you do not know what a wall is holding up, you cannot know what to build in its place. You just know, eventually, that the ceiling has started to crack.</p>
+
+  <p class="reveal">New structures are being built in real time — laws, institutions, surveillance systems, constitutional frameworks, the slow accumulation of secular trust. Some of it is working. Some of it is visibly failing. The collapse of institutional trust, the resurgence of strongman politics, the desperate hunger for belonging that social media platforms monetize and cannot satisfy — these are not random accidents of a confusing century. They are symptoms. They are what the three subroutines look like when they are dislodged from their original housing and left to run loose in a culture that does not recognize them for what they are.</p>
+
+  <p class="reveal">The question is not whether we can outgrow the need for this kind of technology. The evidence suggests we cannot. The question is whether we can build something new enough and robust enough — costly enough, binding enough, and sacred enough, in whatever secular sense that word can be salvaged — to carry the same weight. Something that makes a stranger in a city of millions feel, without having to think about it, that the person on the other side of the road is bound to the same rules they are. That the painted line means something to both of them.</p>
+
+  <p class="reveal">That the building will hold.</p>
+
+  <!-- CLOSING -->
+  <div class="essay-close reveal">
+    <span class="close-mark">—</span>
+    <p>The ghost in the machine was never a glitch.</p>
+    <p>It was the machine.</p>
+    <p>And we are only now beginning to understand what we are losing as it fades — and what urgent, necessary, unglamorous work remains to replace it.</p>
+    <p class="byline">Moyinks · 2026</p>
+  </div>
+
+  <!-- FOOTNOTE -->
+  <div class="footnote-section reveal">
+    <h4>Research Foundation</h4>
+    <p>This essay draws on work by Robin Dunbar (neocortex ratio and social group size), Richard Sosis &amp; Carolyn Alcorta (costly signaling and commune survival), Ara Norenzayan &amp; Azim Shariff (Big Gods hypothesis, cheating experiments), Emma Cohen &amp; Robin Dunbar (muscular bonding, rowers' high), Jonathan Haidt (Hive Switch, homo duplex), Emile Durkheim (collective effervescence), and Klaus Schmidt's excavation of Göbekli Tepe. Original argument and synthesis by Moyinks.</p>
+  </div>
+
+</main>
+
+<div class="toast" id="toast">Link copied to clipboard</div>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    document.getElementById('progress-bar').style.width = progress + '%';
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children in same parent
+  reveals.forEach((el, i) => {
+    el.style.transitionDelay = '0s';
+  });
+
+  // Share / copy link
+  function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }).catch(() => {
+      prompt('Copy this link:', url);
+    });
+  }
+</script>
+</body>
+</html>
